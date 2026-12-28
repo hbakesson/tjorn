@@ -44,9 +44,14 @@ ul{margin:0;padding:0;list-style:none}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:1.15rem;font-weight:600!important;white-space:nowrap}
 .brand svg{width:40px;height:40px;flex:none}
 .nav{display:flex;margin-left:auto;gap:2px}
-.nav a{padding:8px 11px;color:var(--muted);font-size:.925rem;font-weight:500;text-decoration:none}
+.nav a{white-space:nowrap;padding:8px 11px;color:var(--muted);font-size:.925rem;font-weight:500;text-decoration:none}
 .nav a:hover{color:var(--ink)}
 .tools{display:flex;align-items:center;gap:8px}
+.langs{display:flex}
+.langs button{display:grid;place-items:center;width:36px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.langs svg{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px var(--line-strong);opacity:.8;transition:opacity .2s var(--ease),box-shadow .2s var(--ease)}
+.langs button:hover svg{opacity:1}
+.langs [aria-pressed=true] svg{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
 .toggle{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
 .toggle:hover{background:var(--surface-2);color:var(--ink)}
 .toggle .sun,[data-theme=dark] .toggle .moon{display:none}
@@ -148,7 +153,7 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 72px 8px}
 .lb:focus-visible{outline-color:#8db8de}
 .close{top:10px;right:14px}.prev{left:14px;top:46%}.next{right:14px;top:46%}
 
-@media (max-width:980px){
+@media (max-width:1120px){
  :root{--header-h:60px}
  .nav{display:none}.tools{margin-left:auto}
  .amen{columns:2}
@@ -178,12 +183,13 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 72px 8px}
  .p figcaption{font-size:.82rem}
  .feature,.card{padding:22px 20px}
  .facts div{grid-template-columns:6.5em 1fr}
+ .bar{gap:10px}.tools{gap:4px}.header .button{display:none}
  .brand{font-size:1.05rem}.brand svg{width:34px;height:34px}
  dialog img{padding:68px 0 8px}
  .prev,.next{top:auto;bottom:76px}
 }
 @media (max-width:480px){.amen{columns:1}}
-@media (max-width:374px){.bar{gap:8px}.header .brand{gap:8px;font-size:.98rem}.tools{gap:2px}.header .button{padding-inline:13px}.hero h1{font-size:2.25rem}form{grid-template-columns:minmax(0,1fr)}.tabbar a{font-size:.62rem}}
+@media (max-width:374px){.header .brand span{display:none}.hero h1{font-size:2.25rem}form{grid-template-columns:minmax(0,1fr)}.tabbar a{font-size:.62rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.header,.tabbar,form{display:none}}
 </style>
@@ -193,9 +199,13 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 72px 8px}
 <a class="skip" href="#stugan">Hoppa till innehållet</a>
 
 <header class="header"><div class="wrap bar">
- <a class="brand serif" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Stugan på Tjörn</a>
+ <a class="brand serif" href="#top" aria-label="Stugan på Tjörn"><svg aria-hidden="true"><use href="#logo"/></svg><span>Stugan på Tjörn</span></a>
  <nav class="nav" aria-label="Huvudmeny"><a href="#stugan">Stugan</a><a href="#bilder">Bilder</a><a href="#utrustning">Utrustning</a><a href="#tjorn">Upptäck Tjörn</a><a href="#bra-att-veta">Bra att veta</a></nav>
- <div class="tools"><button class="toggle" type="button" aria-label="Byt till mörkt läge"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path class="sun" d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><a class="button" href="#boka">Boka</a></div>
+ <div class="tools"><div class="langs" role="group" aria-label="Språk">
+  <button type="button" data-lang="sv" lang="sv" aria-label="Svenska" title="Svenska" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#006aa7" d="M0 0h24v24H0z"/><path fill="#fecc02" d="M7 0h4v24H7zM0 10h24v4H0z"/></svg></button>
+  <button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 24 24M24 0 0 24"/><path stroke="#c8102e" stroke-width="2" d="m0 0 24 24M24 0 0 24"/><path stroke="#fff" stroke-width="7.500" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.200" d="M12 0v24M0 12h24"/></svg></button>
+  <button type="button" data-lang="de" lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v8H0z"/><path fill="#d00" d="M0 8h24v8H0z"/><path fill="#ffce00" d="M0 16h24v8H0z"/></svg></button>
+ </div><button class="toggle" type="button" aria-label="Byt till mörkt läge"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path class="sun" d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><a class="button" href="#boka">Boka</a></div>
 </div></header>
 
 <main id="top">
@@ -336,10 +346,216 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 72px 8px}
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+  // Språk: svenskan står i HTML, här ligger [engelska, tyska]
+  const T = {"Stuga på Tjörn med utsikt över Hakefjorden":["Cottage on Tjörn overlooking the Hakefjord","Ferienhaus auf Tjörn mit Blick über den Hakefjord"],
+"Hyr en stuga för fyra i Höviksnäs på Tjörn. Stor solig altan med utsikt över Hakefjorden, öppen spis och fem minuters promenad till Låka badplats.":["Rent a cottage for four in Höviksnäs on the Swedish island of Tjörn. Large sunny deck overlooking the Hakefjord, open fireplace and a five-minute walk to Låka bathing spot.","Ferienhaus für vier Personen in Höviksnäs auf der schwedischen Insel Tjörn. Große Sonnenterrasse mit Blick über den Hakefjord, offener Kamin und fünf Gehminuten zur Badestelle Låka."],
+"Hoppa till innehållet":["Skip to content","Zum Inhalt springen"],
+"Stugan på Tjörn":["The Tjörn cottage","Ferienhaus Tjörn"],
+"Huvudmeny":["Main menu","Hauptmenü"],
+"Snabbmeny":["Quick menu","Schnellmenü"],
+"Språk":["Language","Sprache"],
+"Stugan":["Cottage","Das Haus"],
+"Bilder":["Photos","Bilder"],
+"Utrustning":["Amenities","Ausstattung"],
+"Upptäck Tjörn":["Explore Tjörn","Tjörn entdecken"],
+"Bra att veta":["Good to know","Gut zu wissen"],
+"Boka":["Book","Buchen"],
+"Byt till mörkt läge":["Switch to dark mode","Zum dunklen Design wechseln"],
+"Byt till ljust läge":["Switch to light mode","Zum hellen Design wechseln"],
+"Altanen med runt bord och fyra stolar, och Hakefjorden bakom räcket":["The deck with a round table and four chairs, and the Hakefjord beyond the railing","Die Terrasse mit rundem Tisch und vier Stühlen, hinter dem Geländer der Hakefjord"],
+"Stor altan med matplats för fyra. Sol från morgonen till ungefär klockan 17.":["Large deck with outdoor dining for four. Sun from morning until about 5 pm.","Große Terrasse mit Essplatz für vier. Sonne vom Morgen bis etwa 17 Uhr."],
+"Ät frukost på altanen, gå ner och bada vid Låka och tänd en brasa när kvällen kommer. Plats för fyra, och hunden får följa med.":["Have breakfast on the deck, walk down to Låka for a swim and light a fire when evening comes. Sleeps four, and the dog is welcome too.","Frühstückt auf der Terrasse, geht zum Baden hinunter nach Låka und macht abends ein Feuer im Kamin. Platz für vier, und der Hund darf mit."],
+"Se lediga datum":["Check available dates","Freie Termine ansehen"],
+"Titta runt i stugan":["Look around the cottage","Im Haus umsehen"],
+"Det bästa med stugan":["The best things about the cottage","Das Beste am Haus"],
+"Altan med sol":["A sunny deck","Sonnige Terrasse"],
+"Stor altan med matbord för fyra och kolgrill. Solen ligger på från morgonen till ungefär klockan 17.":["A large deck with a dining table for four and a charcoal grill. It gets the sun from morning until about 5 pm.","Große Terrasse mit Esstisch für vier und Holzkohlegrill. Die Sonne scheint hier vom Morgen bis etwa 17 Uhr."],
+"Fem minuter till badet":["Five minutes to the sea","Fünf Minuten zum Baden"],
+"Låka är närmaste badplats, med brygga och släta klippor. Ta handduken över axeln och promenera dit.":["Låka is the nearest bathing spot, with a jetty and smooth rocks. Throw a towel over your shoulder and stroll there.","Låka ist die nächste Badestelle, mit Steg und glatten Felsen. Handtuch über die Schulter und zu Fuß hin."],
+"Öppen spis":["Open fireplace","Offener Kamin"],
+"När kvällarna blir svala samlas ni i vardagsrummet framför brasan, med fjorden utanför fönstren.":["When the evenings turn cool, gather by the fire in the living room, with the fjord outside the windows.","Wenn die Abende kühl werden, sitzt ihr im Wohnzimmer am Feuer, mit dem Fjord vor den Fenstern."],
+"50 kvadratmeter, lugnt läge och fri sikt mot vattnet":["50 square metres, a quiet setting and an open view of the water","50 Quadratmeter, ruhige Lage und freier Blick aufs Wasser"],
+"Stugan är byggd 1960 och ligger i Höviksnäs. Allt är i ett plan: vardagsrum med öppen spis, soffgrupp och matplats, ett litet men väl utrustat kök, två ljusa sovrum och ett badrum med dusch och wc.":["The cottage was built in 1960 and is in Höviksnäs. Everything is on one floor: a living room with open fireplace, sofa and dining area, a small but well-equipped kitchen, two bright bedrooms and a bathroom with shower and toilet.","Das Haus wurde 1960 gebaut und liegt in Höviksnäs. Alles ist auf einer Ebene: Wohnzimmer mit offenem Kamin, Sofa und Essplatz, eine kleine, aber gut ausgestattete Küche, zwei helle Schlafzimmer und ein Bad mit Dusche und WC."],
+"Här är det mycket lugnt. Samtidigt bor ni bra till för att upptäcka resten av Tjörn, från klippbad och vandringsleder till konst och skärgårdsöar.":["It is very peaceful here. You are also well placed to explore the rest of Tjörn, from swimming off the rocks and hiking trails to art and island trips.","Hier ist es sehr ruhig. Zugleich ist es ein guter Ausgangspunkt, um den Rest von Tjörn zu entdecken, von Badefelsen und Wanderwegen bis zu Kunst und Schäreninseln."],
+"Vill ni vara uppkopplade finns wifi via fiber, och en liten tv med Apple TV.":["If you want to stay connected, there is fibre Wi-Fi and a small TV with Apple TV.","Wer online bleiben möchte, hat WLAN über Glasfaser und einen kleinen Fernseher mit Apple TV."],
+"Gäster":["Guests","Gäste"],
+"Upp till 4":["Up to 4","Bis zu 4"],
+"Sovrum 1":["Bedroom 1","Schlafzimmer 1"],
+"Dubbelsäng, 160 × 200 cm":["Double bed, 160 × 200 cm","Doppelbett, 160 × 200 cm"],
+"Sovrum 2":["Bedroom 2","Schlafzimmer 2"],
+"Våningssäng, två bäddar 80 × 200 cm":["Bunk bed, two berths 80 × 200 cm","Etagenbett, zwei Betten 80 × 200 cm"],
+"Badrum":["Bathroom","Bad"],
+"Dusch, wc och kommunalt vatten":["Shower, toilet and mains water","Dusche, WC und Leitungswasser aus dem öffentlichen Netz"],
+"Parkering":["Parking","Parken"],
+"Gratis på tomten":["Free on the property","Kostenlos auf dem Grundstück"],
+"Husdjur":["Pets","Haustiere"],
+"Välkomna, högst två":["Welcome, two at most","Willkommen, höchstens zwei"],
+"Klicka på en bild för att se den större.":["Click a photo to enlarge it.","Klickt auf ein Bild, um es größer zu sehen."],
+"Vardagsrum och matplats":["Living room and dining area","Wohnzimmer und Essplatz"],
+"Vardagsrum med vit murad öppen spis och trägolv":["Living room with a white brick fireplace and wooden floor","Wohnzimmer mit weiß gemauertem Kamin und Holzboden"],
+"Öppen spis i vardagsrummet":["Open fireplace in the living room","Offener Kamin im Wohnzimmer"],
+"Grå hörnsoffa framför tre stora fönster mot fjorden":["Grey corner sofa in front of three large windows facing the fjord","Graues Ecksofa vor drei großen Fenstern zum Fjord"],
+"Hörnsoffa med fem platser":["Corner sofa seating five","Ecksofa mit fünf Plätzen"],
+"Matbord med fyra vita stolar under en trälampa":["Dining table with four white chairs under a wooden lamp","Esstisch mit vier weißen Stühlen unter einer Holzlampe"],
+"Matplats för fyra":["Dining for four","Essplatz für vier"],
+"Kök":["Kitchen","Küche"],
+"Diskbänk under fönstret och diskmaskin":["Sink below the window, and a dishwasher","Spüle unter dem Fenster und Geschirrspüler"],
+"Diskmaskin, och altanen utanför fönstret":["Dishwasher, with the deck outside the window","Geschirrspüler, vor dem Fenster die Terrasse"],
+"Spis, bänkskiva i trä och kaffebryggare":["Cooker, wooden worktop and coffee maker","Herd, Arbeitsplatte aus Holz und Kaffeemaschine"],
+"Spis, ugn och kaffebryggare":["Hob, oven and coffee maker","Herd, Backofen und Kaffeemaschine"],
+"Sovrum och badrum":["Bedrooms and bathroom","Schlafzimmer und Bad"],
+"Vit våningssäng bredvid ett fönster mot grönska":["White bunk bed beside a window facing greenery","Weißes Etagenbett neben einem Fenster ins Grüne"],
+"Våningssäng, förvaring i lådor och galgar":["Bunk bed, storage drawers and hangers","Etagenbett, Schubladen und Kleiderbügel"],
+"Dubbelsäng med lådor under och bokhylla på väggen":["Double bed with drawers underneath and a bookshelf on the wall","Doppelbett mit Schubladen und Bücherregal an der Wand"],
+"Dubbelsäng med lådor":["Double bed with drawers","Doppelbett mit Schubladen"],
+"Badrum med handfat och duschkabin":["Bathroom with washbasin and shower cabin","Bad mit Waschbecken und Duschkabine"],
+"Dusch":["Shower","Dusche"],
+"Toalett i badrummet":["Toilet in the bathroom","Toilette im Bad"],
+"Wc":["Toilet","WC"],
+"Altan och trädgård":["Deck and garden","Terrasse und Garten"],
+"Den vita stugans gavel med entré och altan":["The end of the white cottage, with the entrance and deck","Giebelseite des weißen Hauses mit Eingang und Terrasse"],
+"Entrén och altanen":["The entrance and deck","Eingang und Terrasse"],
+"Solglitter på Hakefjorden sett från altanen":["Sunlight glittering on the Hakefjord, seen from the deck","Glitzernde Sonne auf dem Hakefjord, von der Terrasse gesehen"],
+"Utsikten från altanen":["The view from the deck","Blick von der Terrasse"],
+"Gräsmatta framför stugan och altanen":["Lawn in front of the cottage and deck","Rasen vor Haus und Terrasse"],
+"Gräsmattan framför stugan":["The lawn in front of the cottage","Der Rasen vor dem Haus"],
+"Gräsmatta och buskar med fjorden i bakgrunden":["Lawn and shrubs with the fjord in the background","Rasen und Sträucher, im Hintergrund der Fjord"],
+"Fjorden från trädgården":["The fjord from the garden","Der Fjord vom Garten aus"],
+"Stugan i skuggan under stora lövträd":["The cottage in the shade of large trees","Das Haus im Schatten großer Laubbäume"],
+"Skugga under träden":["Shade under the trees","Schatten unter den Bäumen"],
+"Låka badplats":["Låka bathing spot","Badestelle Låka"],
+"Närmaste badet ligger fem minuters promenad från stugan. Det är lika fint för ett morgondopp som för en stund på klipporna i kvällssolen.":["The nearest place to swim is a five-minute walk from the cottage. It is just as lovely for a morning dip as for a while on the rocks in the evening sun.","Die nächste Badestelle liegt fünf Gehminuten vom Haus entfernt. Sie ist morgens zum Baden ebenso schön wie abends auf den Felsen in der Sonne."],
+"Träbrygga med livboj och släta klippor vid vattnet":["Wooden jetty with a lifebuoy and smooth rocks by the water","Holzsteg mit Rettungsring und glatte Felsen am Wasser"],
+"Bryggan och klipporna":["The jetty and the rocks","Steg und Felsen"],
+"Klippor och spång i solnedgång":["Rocks and a footbridge at sunset","Felsen und Holzsteg bei Sonnenuntergang"],
+"Solnedgång vid Låka":["Sunset at Låka","Sonnenuntergang in Låka"],
+"Vik med vita hus och skog på andra sidan vattnet":["Bay with white houses and forest across the water","Bucht mit weißen Häusern und Wald am anderen Ufer"],
+"Viken vid badplatsen":["The bay by the bathing spot","Die Bucht an der Badestelle"],
+"Det här finns i stugan":["What the cottage offers","Das gibt es im Haus"],
+"Kylskåp och frys":["Fridge and freezer","Kühlschrank und Gefrierfach"],
+"Elspis och ugn":["Electric hob and oven","Elektroherd und Backofen"],
+"Diskmaskin":["Dishwasher","Geschirrspüler"],
+"Kaffebryggare":["Coffee maker","Kaffeemaschine"],
+"Vattenkokare och brödrost":["Kettle and toaster","Wasserkocher und Toaster"],
+"Kastruller och stekpannor":["Pots and pans","Töpfe und Pfannen"],
+"Olja, salt och peppar":["Oil, salt and pepper","Öl, Salz und Pfeffer"],
+"Porslin, bestick och vinglas":["Crockery, cutlery and wine glasses","Geschirr, Besteck und Weingläser"],
+"Ute":["Outdoors","Draußen"],
+"Egen altan med matplats":["Private deck with dining area","Eigene Terrasse mit Essplatz"],
+"Kolgrill":["Charcoal grill","Holzkohlegrill"],
+"Gratis parkering på tomten":["Free parking on the property","Kostenlose Parkplätze auf dem Grundstück"],
+"Vardagsrum":["Living room","Wohnzimmer"],
+"Öppen spis med skydd":["Open fireplace with guard","Offener Kamin mit Schutzgitter"],
+"Tv med Apple TV":["TV with Apple TV","Fernseher mit Apple TV"],
+"Wifi via fiber":["Fibre Wi-Fi","WLAN über Glasfaser"],
+"Brädspel":["Board games","Brettspiele"],
+"Mörkläggningsgardiner":["Blackout curtains","Verdunkelungsvorhänge"],
+"Galgar":["Hangers","Kleiderbügel"],
+"Dusch och varmvatten":["Shower and hot water","Dusche und Warmwasser"],
+"Värme":["Heating","Heizung"],
+"Praktiskt":["Practical","Praktisches"],
+"Städutrustning":["Cleaning equipment","Putzutensilien"],
+"Återvinning":["Recycling","Mülltrennung"],
+"Brandvarnare":["Smoke alarm","Rauchmelder"],
+"Nyckelskåp för egen incheckning":["Key safe for self check-in","Schlüsselsafe zum selbstständigen Einchecken"],
+"Långtidsvistelse möjlig, 28 dagar eller mer":["Long stays possible, 28 days or more","Langzeitaufenthalt möglich, ab 28 Tagen"],
+"Finns inte":["Not available","Nicht vorhanden"],
+"Lakan, örngott och handdukar":["Sheets, pillowcases and towels","Bettwäsche und Handtücher"],
+"Tvättmaskin och torktumlare":["Washing machine and tumble dryer","Waschmaschine und Trockner"],
+"Luftkonditionering":["Air conditioning","Klimaanlage"],
+"Kolmonoxidlarm":["Carbon monoxide alarm","Kohlenmonoxidmelder"],
+"Våra favoriter på Tjörn":["Our favourites on Tjörn","Unsere Lieblingsorte auf Tjörn"],
+"Det finns mycket att se och göra på ön. Här är våra tips. Turistinformation finns gratis i bland annat matbutikerna.":["There is plenty to see and do on the island. Here are our tips. Free tourist information is available in the food shops, among other places.","Auf der Insel gibt es viel zu sehen und zu erleben. Hier sind unsere Tipps. Kostenlose Touristeninformationen gibt es unter anderem in den Lebensmittelläden."],
+"Åstol och Dyrön":["Åstol and Dyrön","Åstol und Dyrön"],
+"Ta båten från Rönnäng till öarna. Dyrön har en fin vandringsled, och där går det att hyra bastu.":["Take the boat from Rönnäng to the islands. Dyrön has a lovely hiking trail, and you can rent a sauna there.","Nehmt das Boot von Rönnäng zu den Inseln. Auf Dyrön gibt es einen schönen Wanderweg, und man kann eine Sauna mieten."],
+"Sundsby säteri":["Sundsby manor","Gutshof Sundsby säteri"],
+"Vacker miljö med café, restaurang och vandringsleder.":["Beautiful surroundings with a café, restaurant and hiking trails.","Schöne Umgebung mit Café, Restaurant und Wanderwegen."],
+"Pilane och Akvarellmuseet":["Pilane and the Watercolour Museum","Pilane und das Aquarellmuseum"],
+"För er som vill ha kultur: skulpturparken i Pilane och Nordiska Akvarellmuseet i Skärhamn.":["If you are after culture: the sculpture park at Pilane and the Nordic Watercolour Museum in Skärhamn.","Für Kulturinteressierte: der Skulpturenpark in Pilane und das Nordische Aquarellmuseum in Skärhamn."],
+"Restauranger och caféer":["Restaurants and cafés","Restaurants und Cafés"],
+"Salt & Sill på Klädesholmen, Rökeriet på Åstol, Sommardröm och foodtrucks på bryggan i Skärhamn, Björnholmens marina, Lottas bak och form, Sundsby säteri och Solliden vid Stenungstorg.":["Salt & Sill on Klädesholmen, Rökeriet on Åstol, Sommardröm and the food trucks on the quay in Skärhamn, Björnholmens marina, Lottas bak och form, Sundsby säteri, and Solliden at Stenungstorg.","Salt & Sill auf Klädesholmen, Rökeriet auf Åstol, Sommardröm und die Foodtrucks am Kai in Skärhamn, Björnholmens marina, Lottas bak och form, Sundsby säteri und Solliden am Stenungstorg."],
+"Mataffärer":["Food shops","Lebensmittel"],
+"ICA Höviksnäs är närmast och har ett enklare sortiment. Almö Livs, lite längre bort, är välsorterat med färsk fisk och delikatesser. Fiskbilen med stor fiskdisk finns vid Stenungstorg.":["ICA Höviksnäs is nearest and stocks the basics. Almö Livs, a little further away, is well stocked, with fresh fish and deli food. Fiskbilen, with its large fish counter, is at Stenungstorg.","ICA Höviksnäs ist am nächsten und hat ein einfaches Sortiment. Almö Livs, etwas weiter entfernt, ist gut sortiert, mit frischem Fisch und Feinkost. Fiskbilen mit großer Fischtheke findet ihr am Stenungstorg."],
+"Systembolag och apotek":["Alcohol shop and pharmacy","Alkoholgeschäft und Apotheke"],
+"Systembolaget finns i Skärhamn och vid Stenungstorg, där det också finns ett mindre shoppingcenter. Apotek finns vid Almö Livs, vid Stenungstorg och i Kållekärr.":["Systembolaget, the state-run alcohol shop, is in Skärhamn and at Stenungstorg, where there is also a small shopping centre. There are pharmacies by Almö Livs, at Stenungstorg and in Kållekärr.","Systembolaget, das staatliche Alkoholgeschäft, gibt es in Skärhamn und am Stenungstorg, wo auch ein kleineres Einkaufszentrum ist. Apotheken gibt es bei Almö Livs, am Stenungstorg und in Kållekärr."],
+"In- och utcheckning":["Check-in and check-out","An- und Abreise"],
+"Checka in från klockan 16.00":["Check in from 4 pm","Check-in ab 16:00 Uhr"],
+"Checka ut före klockan 12.00":["Check out before 12 noon","Check-out vor 12:00 Uhr"],
+"Ni checkar in själva med nyckelskåpet":["Self check-in with the key safe","Ihr checkt selbst über den Schlüsselsafe ein"],
+"Lås dörren när ni åker":["Lock the door when you leave","Schließt bei der Abreise die Tür ab"],
+"Husregler":["House rules","Hausregeln"],
+"Högst fyra övernattande gäster":["No more than four overnight guests","Höchstens vier Übernachtungsgäste"],
+"Högst två husdjur":["No more than two pets","Höchstens zwei Haustiere"],
+"Ingen rökning, inte heller e-cigaretter":["No smoking, including e-cigarettes","Rauchen verboten, auch E-Zigaretten"],
+"Inga fester eller tillställningar":["No parties or events","Keine Partys oder Veranstaltungen"],
+"Ingen kommersiell fotografering eller filmning":["No commercial photography or filming","Keine kommerziellen Foto- oder Filmaufnahmen"],
+"Ta med lakan och handdukar":["Bring sheets and towels","Bettwäsche und Handtücher mitbringen"],
+"Täcken och kuddar finns. Ni tar med lakan, örngott och handdukar i de här måtten:":["Duvets and pillows are provided. Please bring towels and bed linen in these sizes:","Bettdecken und Kissen sind vorhanden. Bitte bringt Handtücher und Bettwäsche in diesen Maßen mit:"],
+"Påslakan till täcke":["Duvet cover","Bettbezug"],
+"Örngott till kudde":["Pillowcase","Kissenbezug"],
+"Underlakan, dubbelsäng":["Bottom sheet, double bed","Laken, Doppelbett"],
+"minst 160 cm":["at least 160 cm","mind. 160 cm"],
+"Underlakan, våningssäng":["Bottom sheet, bunk bed","Laken, Etagenbett"],
+"minst 80 cm":["at least 80 cm","mind. 80 cm"],
+"Städning och säkerhet":["Cleaning and safety","Reinigung und Sicherheit"],
+"Ni städar stugan innan ni åker, så att den är fin för nästa gäst. Följ checklistan i husmanualen. Allt städmaterial finns på plats.":["Please clean the cottage before you leave, so it is nice for the next guest. Follow the checklist in the house manual. All cleaning supplies are provided.","Bitte putzt das Haus vor der Abreise, damit es für die nächsten Gäste schön ist. Folgt der Checkliste in der Hausanleitung. Alle Putzmittel sind vorhanden."],
+"Brandvarnare är installerad. Kolmonoxidlarm saknas, så ta gärna med ett eget om ni vill ha det.":["A smoke alarm is installed. There is no carbon monoxide alarm, so bring your own if you would like one.","Ein Rauchmelder ist installiert. Einen Kohlenmonoxidmelder gibt es nicht, bringt bei Bedarf bitte einen eigenen mit."],
+"Boka stugan":["Book the cottage","Haus buchen"],
+"Ni bokar och betalar via Airbnb. Välj datum så ser ni pris och om stugan är ledig.":["You book and pay through Airbnb. Choose your dates to see the price and whether the cottage is available.","Ihr bucht und bezahlt über Airbnb. Wählt eure Reisedaten, dann seht ihr den Preis und ob das Haus frei ist."],
+"Värdar är Sofia och Håkan. Skicka gärna frågor till oss via":["Your hosts are Sofia and Håkan. Feel free to send us questions through","Eure Gastgeber sind Sofia und Håkan. Schickt uns Fragen gern über"],
+"annonsen på Airbnb":["the Airbnb listing","das Airbnb-Inserat"],
+". Vi talar svenska och engelska.":[". We speak Swedish and English.",". Wir sprechen Schwedisch und Englisch."],
+"Incheckning":["Check-in","Anreise"],
+"Utcheckning":["Check-out","Abreise"],
+"1 gäst":["1 guest","1 Gast"],
+"2 gäster":["2 guests","2 Gäste"],
+"3 gäster":["3 guests","3 Gäste"],
+"4 gäster":["4 guests","4 Gäste"],
+"Inga":["None","Keine"],
+"1 husdjur":["1 pet","1 Haustier"],
+"2 husdjur":["2 pets","2 Haustiere"],
+"Se pris på Airbnb":["See price on Airbnb","Preis auf Airbnb ansehen"],
+"Airbnb öppnas i en ny flik. Inget bokas förrän ni bekräftar där.":["Airbnb opens in a new tab. Nothing is booked until you confirm there.","Airbnb öffnet sich in einem neuen Tab. Gebucht wird erst, wenn ihr dort bestätigt."],
+"Se annonsen på Airbnb":["View the listing on Airbnb","Inserat auf Airbnb ansehen"],
+"Bildvisning":["Photo viewer","Bildansicht"],
+"Föregående bild":["Previous photo","Vorheriges Bild"],
+"Nästa bild":["Next photo","Nächstes Bild"],
+"Stäng":["Close","Schließen"],
+"av":["of","von"]};
+  const LANGS = { sv: 'www.airbnb.se', en: 'www.airbnb.co.uk', de: 'www.airbnb.de' };
+  let lang = 'sv';
+  const t = s => lang === 'sv' ? s : (T[s] || [])[lang === 'en' ? 0 : 1] || s;
+  const slots = [];
+  const slot = (value, set) => { const key = value.replace(/\s+/g, ' ').trim(); if (T[key]) slots.push({ key, value, set }); };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; n = walker.nextNode();) {
+    if (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+    const node = n, [, a, z] = n.data.match(/^(\s*)[^]*?(\s*)$/);
+    slot(n.data, s => node.data = s === null ? node.orig : a + s + z);
+    node.orig = n.data;
+  }
+  document.querySelectorAll('[aria-label],[alt],[data-caption]').forEach(el => ['aria-label', 'alt', 'data-caption'].forEach(a => {
+    if (el.getAttribute(a) && !el.matches('.toggle')) { const v = el.getAttribute(a); slot(v, s => el.setAttribute(a, s === null ? v : s)); }
+  }));
+  document.querySelectorAll('meta[name=description],meta[property="og:title"]').forEach(el => { const v = el.content; slot(v, s => el.content = s === null ? v : s); });
+  const title = document.title;
+  const setLang = (l, save) => {
+    lang = LANGS[l] ? l : 'sv';
+    document.documentElement.lang = lang === 'en' ? 'en-GB' : lang;
+    document.title = t(title);
+    slots.forEach(s => s.set(lang === 'sv' ? null : t(s.key)));
+    document.querySelectorAll('a[href*="airbnb."]').forEach(a => a.hostname = LANGS[lang]);
+    const f = $('form'); f.action = f.action.replace(/www\.airbnb\.[a-z.]+/, LANGS[lang]);
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    label();
+    if (save) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      try { const u = new URL(location); lang === 'sv' ? u.searchParams.delete('lang') : u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch (e) {}
+    }
+  };
   // Tema
   const root = document.documentElement, toggle = $('.toggle');
-  const label = () => toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Byt till ljust läge' : 'Byt till mörkt läge');
-  label();
+  const label = () => toggle.setAttribute('aria-label', t(root.dataset.theme === 'dark' ? 'Byt till ljust läge' : 'Byt till mörkt läge'));
   toggle.onclick = () => {
     const dark = root.dataset.theme !== 'dark';
     dark ? root.dataset.theme = 'dark' : delete root.dataset.theme;
@@ -347,13 +563,17 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 72px 8px}
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     label();
   };
+  let saved = new URLSearchParams(location.search).get('lang');
+  try { saved = saved || localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || 'sv');
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang, true));
   // Bildvisning
   const photos = [...document.querySelectorAll('[data-photo]')], dlg = $('dialog'), big = $('img', dlg), [cap, count] = dlg.querySelectorAll('.lb-foot span');
   let i = 0;
   const show = n => {
     i = (n + photos.length) % photos.length;
     const p = photos[i];
-    big.src = p.src; big.alt = p.alt; cap.textContent = p.dataset.caption; count.textContent = `${i + 1} av ${photos.length}`;
+    big.src = p.src; big.alt = p.alt; cap.textContent = p.dataset.caption; count.textContent = `${i + 1} ${t('av')} ${photos.length}`;
   };
   document.querySelectorAll('.photo').forEach(b => b.onclick = () => { show(photos.indexOf($('img', b))); dlg.showModal(); });
   $('.prev').onclick = () => show(i - 1);
